@@ -16,7 +16,7 @@ class Terminal:
         # Prompts to be shown at corresponding terminal states
         self.prompts = {
         "main": "Choose player [P]     Display player list [V]     Exit [E] \n",
-        "player hub": "Log game [L]     Delete game [D]     Retrieve game [R]     Season stats [S] \nChoose different player[P]     Delete this player [X]     Retire this player [Z]     Exit [E] \n",
+        "player hub": "Log game [L]     Delete game [D]     Retrieve game [R]     Season stats [S] \nChoose different player [P]     Delete this player [X]     Retire this player [Z]     Exit [E] \n",
         }
 
         # Reprompts to be shown when invalid action is inputted at terminal state
@@ -180,7 +180,7 @@ class Terminal:
 
     def delete_player(self):
         # Player deletion
-        confirm_delete_player = self.request_confirmation(f"Are you sure you want to delete player {self.current_player.name}? \n")
+        confirm_delete_player = self.request_confirmation(f"Are you sure you want to delete player {self.current_player.name}?")
         if confirm_delete_player:
             self.players.pop(self.current_player.name)
             print(f"Player {self.current_player.name} deleted. Returning to main menu. \n")
