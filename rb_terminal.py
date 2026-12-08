@@ -4,7 +4,7 @@ class Terminal:
     def __init__(self):
         self.players = dict()
         self.state = "main"
-        self.action = None
+        self.action = ""
         self.current_player = None
 
         # Map of valid actions at each terminal state
@@ -72,7 +72,7 @@ class Terminal:
                    confirmation == "N" or confirmation == "n"):
             confirmation = input(prompt + " [Y]/[N] \n")
         
-        return True if (confirmation == "Y" or confirmation == "y") else 0
+        return confirmation == "Y" or confirmation == "y"
 
     def retrieve_ps_round(self, week: str) -> str:
         """
@@ -82,6 +82,8 @@ class Terminal:
         for ps_round in self.ps_input_map.keys():
             if week in self.ps_input_map[ps_round]:
                 return ps_round
+        # Placeholder for typechecker    
+        return ""
 
     def request_week(self):
         """
@@ -234,30 +236,29 @@ class Terminal:
 
         opponent = input("Opponent? \n")
 
-        # Get input for appropriate game stats
-
+        # Get game stats relevant to player position
         if player.position == "QB":
-            cmp = self.request_stat("Passes completed")
             att = self.request_stat("Passes attempted")
-            pass_yds = self.request_stat("Passing yards", neg_possible=True)
-            pass_tds = self.request_stat("Passing touchdowns")
-            pass_lng = self.request_stat("Longest passing play", neg_possible=True)
-            ints = self.request_stat("Interceptions")
+            cmp = 0 if (att == 0) else self.request_stat("Passes completed")
+            pass_yds = 0 if (cmp == 0) else self.request_stat("Passing yards", neg_possible=True)
+            pass_tds = 0 if (cmp == 0) else self.request_stat("Passing touchdowns")
+            pass_lng = 0 if (cmp == 0) else self.request_stat("Longest passing play", neg_possible=True)
+            ints = 0 if (att == 0) else self.request_stat("Interceptions")
             sacks = self.request_stat("Sacks")
 
         if player.position == "QB" or player.position == "RB":
             # Input rushing stats
             carries = self.request_stat("Carries")
-            rush_yds = self.request_stat("Rushing yards", neg_possible=True)
-            rush_tds = self.request_stat("Rushing touchdowns")
-            rush_lng = self.request_stat("Longest rush", neg_possible=True)
+            rush_yds = 0 if (carries == 0) else self.request_stat("Rushing yards", neg_possible=True)
+            rush_tds = 0 if (carries == 0) else self.request_stat("Rushing touchdowns")
+            rush_lng = 0 if (carries == 0) else self.request_stat("Longest rush", neg_possible=True)
 
         if player.position == "RB" or player.position == "WR" or player.position == "TE":
             # Input passing stats
             rec = self.request_stat("Receptions")
-            rec_yds = self.request_stat("Receiving yards", neg_possible=True)
-            rec_tds = self.request_stat("Receiving touchdowns")
-            rec_lng = self.request_stat("Longest reception", neg_possible=True)
+            rec_yds = 0 if (rec == 0) else self.request_stat("Receiving yards", neg_possible=True)
+            rec_tds = 0 if (rec == 0) else self.request_stat("Receiving touchdowns")
+            rec_lng = 0 if (rec == 0) else self.request_stat("Longest reception", neg_possible=True)
 
         fum = self.request_stat("Fumbles")
 
