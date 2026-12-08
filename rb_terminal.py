@@ -242,7 +242,7 @@ class Terminal:
             cmp = 0 if (att == 0) else self.request_stat("Passes completed")
             pass_yds = 0 if (cmp == 0) else self.request_stat("Passing yards", neg_possible=True)
             pass_tds = 0 if (cmp == 0) else self.request_stat("Passing touchdowns")
-            pass_lng = 0 if (cmp == 0) else self.request_stat("Longest passing play", neg_possible=True)
+            pass_lng = pass_yds if (cmp == 0 or cmp == 1) else self.request_stat("Longest passing play", neg_possible=True)
             ints = 0 if (att == 0) else self.request_stat("Interceptions")
             sacks = self.request_stat("Sacks")
 
@@ -251,14 +251,14 @@ class Terminal:
             carries = self.request_stat("Carries")
             rush_yds = 0 if (carries == 0) else self.request_stat("Rushing yards", neg_possible=True)
             rush_tds = 0 if (carries == 0) else self.request_stat("Rushing touchdowns")
-            rush_lng = 0 if (carries == 0) else self.request_stat("Longest rush", neg_possible=True)
+            rush_lng = rush_yds if (carries == 0 or carries == 1) else self.request_stat("Longest rush", neg_possible=True)
 
         if player.position == "RB" or player.position == "WR" or player.position == "TE":
             # Input passing stats
             rec = self.request_stat("Receptions")
             rec_yds = 0 if (rec == 0) else self.request_stat("Receiving yards", neg_possible=True)
             rec_tds = 0 if (rec == 0) else self.request_stat("Receiving touchdowns")
-            rec_lng = 0 if (rec == 0) else self.request_stat("Longest reception", neg_possible=True)
+            rec_lng = rec_yds if (rec == 0 or rec == 1) else self.request_stat("Longest reception", neg_possible=True)
 
         fum = self.request_stat("Fumbles")
 
